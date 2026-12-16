@@ -1,0 +1,62 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity lcd_tb is
+end lcd_tb;
+
+architecture Behavioral of lcd_tb is
+
+component lcd
+    Port (
+        clk   : in  std_logic;
+        reset : in  std_logic;
+        RS    : out std_logic;
+        EN    : out std_logic;
+        data  : out std_logic_vector(7 downto 0)
+    );
+end component;
+
+signal clk   : std_logic := '0';
+signal reset : std_logic := '1';
+
+signal RS   : std_logic;
+signal EN   : std_logic;
+signal data : std_logic_vector(7 downto 0);
+
+begin
+
+UUT: lcd port map (
+    clk   => clk,
+    reset => reset,
+    RS    => RS,
+    EN    => EN,
+    data  => data
+);
+
+-- Clock generation
+clk_process: process
+begin
+    clk <= '0';
+    wait for 10 ns;
+    clk <= '1';
+    wait for 10 ns;
+end process;
+
+-- Reset and input stimulus
+stim_proc: process
+begin
+
+    -- Apply reset
+    reset <= '1';
+    wait for 40 ns;
+
+    -- Release reset
+    reset <= '0';
+
+    -- Allow LCD sequence to execute
+    wait for 500 ns;
+
+    wait;
+end process;
+
+end Behavioral;
